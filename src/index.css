@@ -1,0 +1,75 @@
+:root {
+  --ocean-950: #071d2b;
+  --ocean-900: #0b3c5d;
+  --ocean-800: #0f5178;
+  --ocean-700: #146a97;
+  --ocean-600: #1c84b8;
+  --ocean-500: #2aa3d8;
+  --ocean-100: #e4f3fa;
+  --ocean-50: #f4fafc;
+
+  --accent: #5fd4e4;
+  --accent-strong: #14a3b8;
+
+  --bg: var(--ocean-50);
+  --surface: #ffffff;
+  --border: #dbeaf1;
+
+  --text: #33475a;
+  --text-muted: #6b8291;
+  --text-heading: var(--ocean-950);
+
+  --shadow-sm: 0 1px 2px rgba(11, 60, 93, 0.06);
+  --shadow-md: 0 12px 30px -14px rgba(11, 60, 93, 0.25);
+
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  color-scheme: light;
+  font: 16px/1.6 var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--sans);
+  color: var(--text-heading);
+  margin: 0;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--ocean-700);
+  text-decoration: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+}

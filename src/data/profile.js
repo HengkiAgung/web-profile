@@ -1,0 +1,131 @@
+export const profile = {
+  name: "Hengki Agung Prayoga",
+  title: "Programmer — Backend & Mobile Developer",
+  location: "Balikpapan, Indonesia",
+  phone: "+62 851-5709-7707",
+  email: "hengkiagng@gmail.com",
+  linkedin: "https://linkedin.com/in/hengki-agung",
+  linkedinLabel: "linkedin.com/in/hengki-agung",
+  about:
+    "Dynamic Programmer with 3+ years of experience streamlining operational workflows through innovative ERP developments in the mining sector. Expert in backend architecture and mobile application design, achieving robust systems managing over 5,000 simultaneous users. Developed retail applications driving monthly transactions exceeding IDR 300 million. With a strong foundation in Informatics and a distinction in Mobile Development, poised to bring technical expertise and efficient solutions to help organizations thrive.",
+};
+
+export const experience = [
+  {
+    company: "PT Karunia Armada Indonesia",
+    location: "Balikpapan, Indonesia",
+    role: "Programmer",
+    period: "",
+    points: [
+      "Conducted analysis of mining business processes and developed a complete digital ecosystem to support operations at PT Karunia Armada Indonesia.",
+      "Developed ERP modules covering operations, HR, HSE, engineering, SCM, asset management, and healthcare to streamline mining business workflows.",
+      "Implemented scalable backend architecture to maintain stable traffic and performance for more than 5,000 active users accessing simultaneously.",
+      "Designed a mobile application that is lightweight, multi-device friendly, accessible for older users, and capable of running offline to support field operations.",
+    ],
+  },
+  {
+    company: "PT Comtelindo",
+    location: "Balikpapan, Indonesia",
+    role: "Software Engineer",
+    period: "August 2023 – May 2025",
+    points: [
+      "Gathering requirements, analyzing the technology stack, and designing the system based on the provided user story and company business process.",
+      "Developing a retail application that handles 1,000 transactions with a total value over IDR 300 million every month.",
+      "Enhanced company efficiency by developing an ERP system that automates human resource management, inventory management, and project management.",
+    ],
+  },
+  {
+    company: "PT Yoi Seafood (Bidfish.id)",
+    location: "Balikpapan, Indonesia",
+    role: "Website Developer (Part-time)",
+    period: "August 2022 – September 2023",
+    points: [
+      "Developed the fish auction website using Laravel, ensuring a robust and user-friendly platform for auction-based fish sales.",
+      "Provided mentorship and training to team members, helping them understand project requirements and best practices in web development.",
+    ],
+  },
+];
+
+export const education = [
+  {
+    school: "Kalimantan Institute of Technology",
+    period: "2021 – 2025",
+    detail: "S1 Informatics — GPA 3.72",
+  },
+  {
+    school: "Bangkit Program, a Google-led program with GoTo and Traveloka",
+    period: "Aug – Dec 2023",
+    detail: "Mobile Development (Android) — Distinction Graduate, Score 94.1/100",
+  },
+];
+
+export const skills = [
+  "Flutter Framework",
+  "Kotlin",
+  "Laravel",
+  "Golang",
+  "MySQL",
+  "PostgreSQL",
+  "System Analytics",
+  "System Design",
+];
+
+export const portfolio = [
+  {
+    name: "ERP PT Karunia Armada Indonesia",
+    url: "http://erp.karuniagroup.co.id/",
+    tag: "Operation, HR, HSE, Engineering, SCM, Asset Management, General Affair, Catering",
+    points: [
+      "Conducted system analysis and developed an integrated ERP ecosystem (website, backend API, and mobile) to support mining business processes.",
+      "Built the website and backend API using Laravel with PostgreSQL, implementing a 3-server architecture with PostgreSQL replication to optimize data access and performance.",
+      "Designed and deployed a mobile application using Flutter, featuring offline mode with reliable synchronization, published on Google Play Store and Apple App Store.",
+      "Ensured stable system performance for 5,000 registered employees, optimized for peak usage periods such as attendance and operational reporting.",
+    ],
+  },
+  {
+    name: "ERP Comtelindo",
+    url: "https://erp.comtelindo.com",
+    tag: "Human Capital, Operation, Commercial, Finance, Project Management",
+    points: [
+      "Developed a comprehensive ERP system with modules for Human Capital, Operations, Commercial, Finance, and Project Management.",
+      "Implemented employee management, attendance tracking, and request handling within the Human Capital module.",
+      "Integrated inventory management, procurement, invoicing, and paycheck functionalities in the Finance module.",
+    ],
+  },
+  {
+    name: "Intynet Retail",
+    url: "https://app.intynet.id",
+    tag: "Retail FTTH Management System",
+    points: [
+      "Provides a single interface for managing network resources and payment systems.",
+      "Automates network connectivity for improved reliability and performance.",
+    ],
+  },
+  {
+    name: "ChickMed",
+    url: "https://github.com/HengkiAgung/chickmed-mobile.git",
+    tag: "Disease Detection for Chicken",
+    points: [
+      "Integrated computer vision to recognize diseases from chicken poop photos.",
+      "Responsible for recognizing diseases and providing solutions for farmers.",
+    ],
+  },
+  {
+    name: "SISUKMA",
+    url: "https://sisukma.itk.ac.id/",
+    tag: "Mail Management Information System",
+    points: [
+      "Automates the workflow for incoming and outgoing correspondence, reducing the risk of manual errors.",
+      "Enables real-time tracking of mail status with notifications and reminders to prevent missed or delayed correspondence.",
+    ],
+  },
+  {
+    name: "ATG (Automatic Tank Gauging)",
+    url: "",
+    tag: "System Monitoring Statistics for Oil Tanks",
+    points: [
+      "Provided comprehensive data visualization, including statistics, summaries, and historical trends for each oil tank.",
+      "Ensured data accuracy and reliability by integrating with ATG systems.",
+    ],
+  },
+];
