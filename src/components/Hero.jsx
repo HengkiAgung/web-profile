@@ -1,6 +1,48 @@
-import { profile, heroStats } from "../data/profile";
+import { useEffect, useState } from "react";
+import { profile, roles, heroStats } from "../data/profile";
+
+const TYPE_SPEED = 75;
+const DELETE_SPEED = 35;
+const PAUSE_FULL = 1600;
+const PAUSE_EMPTY = 400;
+
+function useTypewriter(words) {
+  const [index, setIndex] = useState(0);
+  const [text, setText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const current = words[index % words.length];
+    let delay = isDeleting ? DELETE_SPEED : TYPE_SPEED;
+
+    if (!isDeleting && text === current) {
+      delay = PAUSE_FULL;
+    } else if (isDeleting && text === "") {
+      delay = PAUSE_EMPTY;
+    }
+
+    const timeout = setTimeout(() => {
+      if (!isDeleting && text === current) {
+        setIsDeleting(true);
+        return;
+      }
+      if (isDeleting && text === "") {
+        setIsDeleting(false);
+        setIndex((i) => (i + 1) % words.length);
+        return;
+      }
+      setText(current.slice(0, isDeleting ? text.length - 1 : text.length + 1));
+    }, delay);
+
+    return () => clearTimeout(timeout);
+  }, [text, isDeleting, index, words]);
+
+  return text;
+}
 
 export default function Hero() {
+  const typedRole = useTypewriter(roles);
+
   return (
     <section id="top" className="hero">
       <div className="container hero__inner">
@@ -11,7 +53,12 @@ export default function Hero() {
           {profile.name}
         </h1>
         <h2 className="hero__title hero__fade" style={{ "--delay": "0.16s" }}>
-          {profile.title}
+          <span className="sr-only">{profile.title}</span>
+          <span className="hero__title-visual" aria-hidden="true">
+            <span className="hero__title-prefix">I'm a</span>{" "}
+            <span className="hero__title-role">{typedRole}</span>
+            <span className="hero__cursor" />
+          </span>
         </h2>
         <p className="hero__location hero__fade" style={{ "--delay": "0.24s" }}>
           {profile.location}
