@@ -37,20 +37,8 @@ export default function Hero() {
       </div>
 
       <div className="hero__waves" aria-hidden="true">
-        <svg
-          className="hero__wave-svg hero__wave-svg--back"
-          viewBox="0 0 2880 120"
-          preserveAspectRatio="none"
-        >
-          <path d="M0,60 C240,90 480,30 720,60 C960,90 1200,30 1440,60 C1680,90 1920,30 2160,60 C2400,90 2640,30 2880,60 L2880,120 L0,120 Z" />
-        </svg>
-        <svg
-          className="hero__wave-svg hero__wave-svg--front"
-          viewBox="0 0 2880 120"
-          preserveAspectRatio="none"
-        >
-          <path d="M0,45 C240,20 480,80 720,45 C960,20 1200,80 1440,45 C1680,20 1920,80 2160,45 C2400,20 2640,80 2880,45 L2880,120 L0,120 Z" />
-        </svg>
+        <div className="hero__wave-layer hero__wave-layer--back" />
+        <div className="hero__wave-layer hero__wave-layer--front" />
       </div>
     </section>
   );

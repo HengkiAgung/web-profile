@@ -176,40 +176,35 @@
   left: 0;
   right: 0;
   bottom: -1px;
-  height: 70px;
+  height: 64px;
   overflow: hidden;
   line-height: 0;
 }
 
-.hero__wave-svg {
+.hero__wave-layer {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 200%;
-  height: 100%;
+  inset: 0;
+  background-repeat: repeat-x;
+  background-position: bottom left;
+  background-size: 1440px 100%;
 }
 
-.hero__wave-svg path {
-  fill: currentColor;
+.hero__wave-layer--back {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0,60 C240,90 480,30 720,60 C960,90 1200,30 1440,60 L1440,120 L0,120 Z' fill='%23a9dcef' fill-opacity='0.5'/%3E%3C/svg%3E");
+  animation: wave-scroll 18s linear infinite;
 }
 
-.hero__wave-svg--back {
-  color: var(--ocean-300);
-  opacity: 0.55;
-  animation: wave-drift 16s linear infinite;
+.hero__wave-layer--front {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0,45 C240,20 480,80 720,45 C960,20 1200,80 1440,45 L1440,120 L0,120 Z' fill='%23f4fafc'/%3E%3C/svg%3E");
+  animation: wave-scroll 11s linear infinite reverse;
 }
 
-.hero__wave-svg--front {
-  color: var(--bg);
-  animation: wave-drift 10s linear infinite reverse;
-}
-
-@keyframes wave-drift {
+@keyframes wave-scroll {
   from {
-    transform: translateX(0);
+    background-position-x: 0;
   }
   to {
-    transform: translateX(-50%);
+    background-position-x: -1440px;
   }
 }
 
@@ -220,7 +215,7 @@
     transform: none;
   }
 
-  .hero__wave-svg {
+  .hero__wave-layer {
     animation: none;
   }
 }
