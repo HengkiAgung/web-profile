@@ -13,6 +13,12 @@
   --accent: #5fd4e4;
   --accent-strong: #14a3b8;
 
+  --army-700: #4b5320;
+  --army-500: #6b7d3d;
+  --army-400: #869c4d;
+  --army-300: #a9bd77;
+  --army-100: #e8ecd9;
+
   --bg: var(--ocean-50);
   --surface: #ffffff;
   --border: #dbeaf1;
