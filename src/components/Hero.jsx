@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { profile, roles, heroStats } from "../data/profile";
+import avatar from "../assets/avatar.jpg";
 
 const TYPE_SPEED = 75;
 const DELETE_SPEED = 35;
@@ -46,7 +47,11 @@ export default function Hero() {
   return (
     <section id="top" className="hero">
       <div className="container hero__inner">
-        <p className="hero__eyebrow hero__fade" style={{ "--delay": "0s" }}>
+        <div className="hero__avatar hero__fade" style={{ "--delay": "0s" }}>
+          <img src={avatar} alt={profile.name} width="168" height="168" />
+        </div>
+
+        <p className="hero__eyebrow hero__fade" style={{ "--delay": "0.06s" }}>
           Hi, I'm
         </p>
         <h1 className="hero__name hero__fade" style={{ "--delay": "0.08s" }}>
