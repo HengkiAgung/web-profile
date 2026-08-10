@@ -10,6 +10,12 @@ export const profile = {
     "Dynamic Programmer with 3+ years of experience streamlining operational workflows through innovative ERP developments in the mining sector. Expert in backend architecture and mobile application design, achieving robust systems managing over 5,000 simultaneous users. Developed retail applications driving monthly transactions exceeding IDR 300 million. With a strong foundation in Informatics and a distinction in Mobile Development, poised to bring technical expertise and efficient solutions to help organizations thrive.",
 };
 
+export const heroStats = [
+  { value: "3+", label: "Years of Experience" },
+  { value: "5,000+", label: "Users Managed" },
+  { value: "IDR 300M+", label: "Monthly Transactions" },
+];
+
 export const experience = [
   {
     company: "PT Karunia Armada Indonesia",
