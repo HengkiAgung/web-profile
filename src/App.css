@@ -419,10 +419,8 @@
 
 .hero__name-line--outline {
   color: transparent;
-  -webkit-text-stroke: 1.4px var(--ink-900);
-  font-style: italic;
+  -webkit-text-stroke: 1.2px var(--ink-900);
   font-weight: 500;
-  padding-left: 0.06em;
 }
 
 .hero__title {
@@ -881,11 +879,10 @@
 }
 
 .about__text {
-  font-family: var(--display);
-  font-size: clamp(1.05rem, 1.7vw, 1.28rem);
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
   font-weight: 400;
-  line-height: 1.75;
-  color: var(--ink-800);
+  line-height: 1.85;
+  color: var(--ink-700);
 }
 
 .about__highlights {
@@ -1703,7 +1700,6 @@
 
 .footer__title-accent {
   color: var(--amber-400);
-  font-style: italic;
 }
 
 .footer__subtitle {
