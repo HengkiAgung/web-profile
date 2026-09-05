@@ -1,22 +1,33 @@
 import { education } from "../data/profile";
+import Section from "./Section";
 
 export default function Education() {
   return (
-    <section id="education" className="section">
-      <div className="container">
-        <p className="section__eyebrow">Academic</p>
-        <h2 className="section__title">Education</h2>
-
-        <div className="cards cards--two">
-          {education.map((edu) => (
-            <article key={edu.school} className="card">
-              <p className="card__period">{edu.period}</p>
-              <h3 className="card__title">{edu.school}</h3>
-              <p className="card__detail">{edu.detail}</p>
-            </article>
-          ))}
-        </div>
+    <Section
+      id="education"
+      tone="light"
+      eyebrow="Academic"
+      title="Education"
+      label="Education"
+      className="section--education"
+    >
+      <div className="edu">
+        {education.map((edu, index) => (
+          <article
+            className="edu__card"
+            key={edu.school}
+            data-reveal
+            style={{ "--reveal-delay": `${index * 100}ms` }}
+          >
+            <span className="edu__index" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <p className="edu__period">{edu.period}</p>
+            <h3 className="edu__school">{edu.school}</h3>
+            <p className="edu__detail">{edu.detail}</p>
+          </article>
+        ))}
       </div>
-    </section>
+    </Section>
   );
 }

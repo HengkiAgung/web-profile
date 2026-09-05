@@ -89,6 +89,7 @@ export const skills = [
 export const portfolio = [
   {
     name: "ERP PT Karunia Armada Indonesia",
+    short: "ERP Karunia",
     url: "http://erp.karuniagroup.co.id/",
     period: "May 2025 – Present",
     stack: "Laravel, PostgreSQL, Flutter",
@@ -102,6 +103,7 @@ export const portfolio = [
   },
   {
     name: "ERP Comtelindo",
+    short: "ERP Comtelindo",
     url: "https://erp.comtelindo.com",
     period: "Aug 2023 – May 2025",
     stack: "Flutter & Laravel",
@@ -114,6 +116,7 @@ export const portfolio = [
   },
   {
     name: "Intynet Retail",
+    short: "Intynet Retail",
     url: "https://app.intynet.id",
     period: "Jan 2024 – Jul 2024",
     stack: "Flutter & Laravel",
@@ -125,6 +128,7 @@ export const portfolio = [
   },
   {
     name: "ChickMed",
+    short: "ChickMed",
     url: "https://github.com/HengkiAgung/chickmed-mobile.git",
     stack: "Kotlin",
     tag: "Disease Detection for Chicken",
@@ -135,6 +139,7 @@ export const portfolio = [
   },
   {
     name: "SISUKMA",
+    short: "SISUKMA",
     url: "https://sisukma.itk.ac.id/",
     period: "May 2023 – Jul 2023",
     stack: "Flutter & Firebase",
@@ -146,6 +151,7 @@ export const portfolio = [
   },
   {
     name: "ATG (Automatic Tank Gauging)",
+    short: "ATG Monitoring",
     url: "",
     stack: "Flutter, Laravel, IoT",
     tag: "System Monitoring Statistics for Oil Tanks",

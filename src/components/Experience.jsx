@@ -1,34 +1,44 @@
 import { experience } from "../data/profile";
+import Section from "./Section";
 
 export default function Experience() {
   return (
-    <section id="experience" className="section section--alt">
-      <div className="container">
-        <p className="section__eyebrow">Career</p>
-        <h2 className="section__title">Experience</h2>
+    <Section
+      id="experience"
+      tone="dark"
+      eyebrow="Career"
+      title="Experience"
+      label="Experience"
+      lead="Three years of turning messy operational processes into software people actually use."
+      className="section--experience"
+    >
+      <div className="timeline">
+        {experience.map((job, index) => (
+          <article
+            className="timeline__item"
+            key={job.company}
+            data-reveal
+            style={{ "--reveal-delay": `${index * 100}ms` }}
+          >
+            <div className="timeline__rail" aria-hidden="true">
+              <span className="timeline__marker" />
+            </div>
 
-        <div className="timeline">
-          {experience.map((job) => (
-            <article key={job.company} className="timeline__item">
-              <div className="timeline__marker" aria-hidden="true" />
-              <div className="timeline__content">
-                <div className="timeline__header">
-                  <h3>{job.role}</h3>
-                  {job.period && <span className="timeline__period">{job.period}</span>}
-                </div>
-                <p className="timeline__company">
-                  {job.company} — {job.location}
-                </p>
-                <ul>
-                  {job.points.map((point, i) => (
-                    <li key={i}>{point}</li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          ))}
-        </div>
+            <div className="timeline__content">
+              <span className="timeline__period">{job.period}</span>
+              <h3 className="timeline__role">{job.role}</h3>
+              <p className="timeline__company">
+                {job.company} <span aria-hidden="true">·</span> {job.location}
+              </p>
+              <ul>
+                {job.points.map((point, i) => (
+                  <li key={i}>{point}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
       </div>
-    </section>
+    </Section>
   );
 }

@@ -45,30 +45,50 @@ export default function Hero() {
   const typedRole = useTypewriter(roles);
 
   return (
-    <section id="top" className="hero">
+    <section id="top" className="hero" data-tone="light">
+      <div className="hero__grain" aria-hidden="true" />
+      <div className="hero__glow hero__glow--one" aria-hidden="true" />
+      <div className="hero__glow hero__glow--two" aria-hidden="true" />
+
+      <span
+        className="section__anchor hero__anchor"
+        data-rope-node
+        data-rope-label="Start"
+        data-rope-tone="light"
+        aria-hidden="true"
+      />
+
       <div className="container hero__inner">
         <div className="hero__content">
           <p className="hero__eyebrow hero__fade" style={{ "--delay": "0s" }}>
-            Hi, I'm
+            <span className="hero__dot" aria-hidden="true" />
+            Available for new work — {profile.location}
           </p>
+
           <h1 className="hero__name hero__fade" style={{ "--delay": "0.08s" }}>
-            {profile.name}
+            <span className="hero__name-line">Hengki</span>
+            <span className="hero__name-line hero__name-line--outline">Agung Prayoga</span>
           </h1>
+
           <h2 className="hero__title hero__fade" style={{ "--delay": "0.16s" }}>
             <span className="sr-only">{profile.title}</span>
             <span className="hero__title-visual" aria-hidden="true">
-              <span className="hero__title-prefix">I'm a</span>{" "}
+              <span className="hero__title-prefix">I&apos;m a</span>{" "}
               <span className="hero__title-role">{typedRole}</span>
               <span className="hero__cursor" />
             </span>
           </h2>
-          <p className="hero__location hero__fade" style={{ "--delay": "0.24s" }}>
-            {profile.location}
+
+          <p className="hero__pitch hero__fade" style={{ "--delay": "0.24s" }}>
+            I design and ship ERP ecosystems for the mining sector — backends that stay
+            calm under 5,000 concurrent users, and mobile apps that keep working offline
+            in the field.
           </p>
 
           <div className="hero__actions hero__fade" style={{ "--delay": "0.32s" }}>
             <a className="btn btn--primary" href="#portfolio">
               View Portfolio
+              <span aria-hidden="true">↓</span>
             </a>
             <a className="btn btn--ghost" href="#contact">
               Contact Me
@@ -85,22 +105,35 @@ export default function Hero() {
           </dl>
         </div>
 
-        <div className="hero__media hero__fade" style={{ "--delay": "0.1s" }}>
-          <div className="hero__blob" aria-hidden="true" />
-          <img
-            className="hero__photo"
-            src={avatar}
-            alt={profile.name}
-            width="320"
-            height="320"
-          />
+        <div className="hero__media hero__fade" style={{ "--delay": "0.12s" }}>
+          <div className="hero__ring" aria-hidden="true" />
+          <div className="hero__hex">
+            <img
+              className="hero__photo"
+              src={avatar}
+              alt={profile.name}
+              width="360"
+              height="415"
+            />
+          </div>
+          <span className="hero__badge hero__badge--one" aria-hidden="true">
+            Backend
+          </span>
+          <span className="hero__badge hero__badge--two" aria-hidden="true">
+            Flutter
+          </span>
+          <span className="hero__badge hero__badge--three" aria-hidden="true">
+            Golang
+          </span>
         </div>
       </div>
 
-      <div className="hero__waves" aria-hidden="true">
-        <div className="hero__wave-layer hero__wave-layer--back" />
-        <div className="hero__wave-layer hero__wave-layer--front" />
-      </div>
+      <a className="hero__scroll" href="#about" aria-label="Scroll to about">
+        <span className="hero__scroll-label">Scroll</span>
+        <span className="hero__scroll-track" aria-hidden="true">
+          <span className="hero__scroll-thumb" />
+        </span>
+      </a>
     </section>
   );
 }

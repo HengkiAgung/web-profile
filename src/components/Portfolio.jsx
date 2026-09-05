@@ -1,38 +1,63 @@
+import { useState } from "react";
 import { portfolio } from "../data/profile";
+import Section from "./Section";
+import ProjectModal from "./ProjectModal";
+import useResponsiveColumns from "../hooks/useResponsiveColumns";
+
+function chunk(items, size) {
+  const rows = [];
+  for (let i = 0; i < items.length; i += size) rows.push(items.slice(i, i + size));
+  return rows;
+}
 
 export default function Portfolio() {
-  return (
-    <section id="portfolio" className="section">
-      <div className="container">
-        <p className="section__eyebrow">Selected Work</p>
-        <h2 className="section__title">Portfolio</h2>
+  const [selected, setSelected] = useState(null);
+  const perRow = useResponsiveColumns({ 1040: 3, 700: 2, 0: 1 });
+  const rows = chunk(portfolio, perRow);
 
-        <div className="cards cards--three">
-          {portfolio.map((project) => (
-            <article key={project.name} className="card card--project">
-              {project.period && <p className="card__period">{project.period}</p>}
-              <h3 className="card__title">{project.name}</h3>
-              {project.stack && <p className="card__stack">{project.stack}</p>}
-              <p className="card__tag">{project.tag}</p>
-              <ul className="card__points">
-                {project.points.map((point, i) => (
-                  <li key={i}>{point}</li>
-                ))}
-              </ul>
-              {project.url && (
-                <a
-                  className="card__link"
-                  href={project.url}
-                  target="_blank"
-                  rel="noreferrer"
+  return (
+    <Section
+      id="portfolio"
+      tone="light"
+      eyebrow="Selected Work"
+      title="Portfolio"
+      label="Portfolio"
+      lead="Six systems in production. Hover a cell to bring it forward, click to open the full case."
+      className="section--portfolio"
+    >
+      <div className={`honey ${perRow > 1 ? "honey--offset" : ""}`}>
+        {rows.map((row, rowIndex) => (
+          <div className="honey__row" key={rowIndex} data-odd={rowIndex % 2 === 1 || undefined}>
+            {row.map((project, colIndex) => {
+              const index = rowIndex * perRow + colIndex;
+              return (
+                <div
+                  className="honey__cell"
+                  key={project.name}
+                  data-reveal
+                  style={{ "--reveal-delay": `${index * 70}ms` }}
                 >
-                  Visit project →
-                </a>
-              )}
-            </article>
-          ))}
-        </div>
+                  <button
+                    type="button"
+                    className="hex"
+                    onClick={() => setSelected(project)}
+                    aria-label={`Open details for ${project.name}`}
+                  >
+                    <span className="hex__face">
+                      <span className="hex__index">{String(index + 1).padStart(2, "0")}</span>
+                      <span className="hex__name">{project.short ?? project.name}</span>
+                      <span className="hex__stack">{project.stack.split(/[,&]/)[0].trim()}</span>
+                      <span className="hex__cue">Details</span>
+                    </span>
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        ))}
       </div>
-    </section>
+
+      <ProjectModal project={selected} onClose={() => setSelected(null)} />
+    </Section>
   );
 }
