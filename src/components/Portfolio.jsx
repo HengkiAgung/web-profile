@@ -10,7 +10,9 @@ export default function Portfolio() {
         <div className="cards cards--three">
           {portfolio.map((project) => (
             <article key={project.name} className="card card--project">
+              {project.period && <p className="card__period">{project.period}</p>}
               <h3 className="card__title">{project.name}</h3>
+              {project.stack && <p className="card__stack">{project.stack}</p>}
               <p className="card__tag">{project.tag}</p>
               <ul className="card__points">
                 {project.points.map((point, i) => (

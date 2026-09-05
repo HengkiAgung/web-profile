@@ -19,6 +19,9 @@ export default function Footer() {
           <a href={profile.linkedin} target="_blank" rel="noreferrer">
             {profile.linkedinLabel}
           </a>
+          <a href={profile.github} target="_blank" rel="noreferrer">
+            {profile.githubLabel}
+          </a>
         </div>
       </div>
       <div className="container footer__bottom">
