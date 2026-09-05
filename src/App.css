@@ -143,6 +143,8 @@
    Tone system — every block declares whether it is cream-light or ink-dark
    ========================================================================== */
 [data-tone="light"] {
+  --tone-base: var(--cream-100);
+  --veil: rgba(250, 245, 234, 0.88);
   --tone-panel: #fffdf8;
   --tone-panel-alt: var(--cream-200);
   --tone-border: rgba(107, 88, 54, 0.18);
@@ -155,6 +157,8 @@
 }
 
 [data-tone="dark"] {
+  --tone-base: var(--ink-950);
+  --veil: rgba(20, 17, 14, 0.88);
   --tone-panel: rgba(250, 245, 234, 0.045);
   --tone-panel-alt: rgba(250, 245, 234, 0.09);
   --tone-border: rgba(233, 220, 198, 0.16);
@@ -301,6 +305,8 @@
    ========================================================================== */
 .hero {
   position: relative;
+  --tone-base: var(--cream-100);
+  --veil: rgba(250, 245, 234, 0.84);
   padding: 88px 0 128px;
   background:
     radial-gradient(120% 90% at 80% 0%, var(--cream-50) 0%, transparent 55%),
@@ -753,14 +759,20 @@
 
 .section--about {
   background: linear-gradient(180deg, var(--cream-100), var(--cream-50));
+  --tone-base: var(--cream-50);
+  --veil: rgba(254, 252, 247, 0.88);
 }
 
 .section--education {
   background: var(--cream-200);
+  --tone-base: var(--cream-200);
+  --veil: rgba(243, 236, 221, 0.88);
 }
 
 .section--portfolio {
   background: linear-gradient(180deg, var(--cream-50) 0%, var(--cream-200) 100%);
+  --tone-base: var(--cream-100);
+  --veil: rgba(250, 245, 234, 0.86);
 }
 
 /* the bubbles already carry their own vertical drift, so the section needs
@@ -813,6 +825,36 @@
   line-height: 1.75;
 }
 
+/* ---------- Rope veil ----------
+   The rope passes behind content. Free-standing text gets a soft halo in the
+   section's own background colour, painted above the rope but below the text
+   (isolation keeps the -1 layer inside the element), so the rope fades out
+   instead of clashing with the words it runs through. */
+.hero__pitch,
+.hero__eyebrow,
+.about__text,
+.section__title,
+.section__lead {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero__pitch::before,
+.about__text::before,
+.section__title::before,
+.section__lead::before {
+  content: "";
+  position: absolute;
+  inset: -16px -34px;
+  z-index: -1;
+  /* an elliptical falloff, not a filled box: a hard-edged veil would mask the
+     section's dot texture and read as a patch. This dims the rope to a hint
+     under the words while dissolving into the background at the edges. */
+  background: radial-gradient(closest-side, var(--veil) 62%, transparent 100%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+
 /* ---------- Scroll reveal ---------- */
 [data-reveal] {
   opacity: 0;
@@ -857,7 +899,7 @@
   border: 1px solid var(--tone-border);
   border-left: 3px solid var(--olive-500);
   border-radius: 4px var(--radius-sm) var(--radius-sm) 4px;
-  background: var(--tone-panel);
+  background: linear-gradient(var(--tone-panel), var(--tone-panel)), var(--tone-base);
   transition: transform 0.35s var(--ease-out), box-shadow 0.35s ease, border-left-color 0.3s ease;
 }
 
@@ -934,13 +976,13 @@
   padding: 32px 34px;
   border: 1px solid var(--tone-border);
   border-radius: var(--radius);
-  background: var(--tone-panel);
+  background: linear-gradient(var(--tone-panel), var(--tone-panel)), var(--tone-base);
   transition: transform 0.4s var(--ease-out), background 0.3s ease, border-color 0.3s ease;
 }
 
 .timeline__content:hover {
   transform: translateY(-4px);
-  background: var(--tone-panel-alt);
+  background: linear-gradient(var(--tone-panel-alt), var(--tone-panel-alt)), var(--tone-base);
   border-color: var(--tone-accent);
 }
 
@@ -1009,7 +1051,7 @@
   padding: 40px 34px 34px;
   border: 1px solid var(--tone-border);
   border-radius: var(--radius);
-  background: var(--tone-panel);
+  background: linear-gradient(var(--tone-panel), var(--tone-panel)), var(--tone-base);
   overflow: hidden;
   transition: transform 0.4s var(--ease-out), box-shadow 0.4s ease, background 0.35s ease;
 }
@@ -1115,7 +1157,7 @@
   white-space: nowrap;
   border: 1px solid var(--tone-border);
   border-radius: 999px;
-  background: var(--tone-panel);
+  background: linear-gradient(var(--tone-panel), var(--tone-panel)), var(--tone-base);
   color: var(--tone-heading);
   font-size: 0.95rem;
   font-weight: 600;
@@ -1352,7 +1394,8 @@
   border-radius: 50%;
   background:
     radial-gradient(circle at 30% 24%, rgba(250, 245, 234, 0.22), transparent 58%),
-    rgba(250, 245, 234, 0.085);
+    linear-gradient(rgba(250, 245, 234, 0.085), rgba(250, 245, 234, 0.085)),
+    var(--tone-base);
   box-shadow: inset 0 0 30px rgba(250, 245, 234, 0.06);
   backdrop-filter: blur(3px);
   cursor: pointer;
@@ -1378,7 +1421,8 @@
   border-color: var(--amber-400);
   background:
     radial-gradient(circle at 30% 24%, rgba(217, 164, 65, 0.35), transparent 60%),
-    rgba(250, 245, 234, 0.12);
+    linear-gradient(rgba(250, 245, 234, 0.12), rgba(250, 245, 234, 0.12)),
+    var(--tone-base);
   box-shadow: 0 0 0 1px rgba(217, 164, 65, 0.35), 0 30px 50px -26px rgba(0, 0, 0, 0.85);
 }
 
