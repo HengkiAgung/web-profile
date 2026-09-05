@@ -30,9 +30,9 @@ export default function Navbar() {
     <header className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
       <div className="navbar__inner container">
         <a href="#top" className="navbar__brand" onClick={() => setOpen(false)}>
-          <span className="navbar__mark" aria-hidden="true">
+          {/* <span className="navbar__mark" aria-hidden="true">
             {profile.name.charAt(0)}
-          </span>
+          </span> */}
           <span className="navbar__brand-text">
             {profile.name.split(" ")[0]}
             <span className="navbar__brand-dot">.</span>

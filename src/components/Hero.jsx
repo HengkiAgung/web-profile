@@ -117,13 +117,13 @@ export default function Hero() {
             />
           </div>
           <span className="hero__badge hero__badge--one" aria-hidden="true">
-            Backend
+            Fullstack
           </span>
           <span className="hero__badge hero__badge--two" aria-hidden="true">
-            Flutter
+            Mobile
           </span>
           <span className="hero__badge hero__badge--three" aria-hidden="true">
-            Golang
+            Software Engineer 
           </span>
         </div>
       </div>
