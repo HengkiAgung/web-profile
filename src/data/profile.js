@@ -51,7 +51,7 @@ export const experience = [
     ],
   },
   {
-    company: "PT Yoi Seafood (Bidfish.id)",
+    company: "PT Yoi Seafood",
     location: "Balikpapan, Indonesia",
     role: "Website Developer (Part-time)",
     period: "August 2022 – September 2023",

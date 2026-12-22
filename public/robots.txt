@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hengkiagung.my.id/sitemap.xml

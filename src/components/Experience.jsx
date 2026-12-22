@@ -1,44 +1,37 @@
+import Words from "./Words";
 import { experience } from "../data/profile";
-import Section from "./Section";
 
 export default function Experience() {
   return (
-    <Section
-      id="experience"
-      tone="dark"
-      eyebrow="Career"
-      title="Experience"
-      label="Experience"
-      lead="Three years of turning messy operational processes into software people actually use."
-      className="section--experience"
-    >
-      <div className="timeline">
-        {experience.map((job, index) => (
-          <article
-            className="timeline__item"
-            key={job.company}
-            data-reveal
-            style={{ "--reveal-delay": `${index * 100}ms` }}
-          >
-            <div className="timeline__rail" aria-hidden="true">
-              <span className="timeline__marker" />
-            </div>
+    <section id="experience" className="chapter chapter--light" aria-labelledby="exp-title">
+      <div className="grid">
+        <header className="chapter__head">
+          <p className="label mono" data-reveal>02 — Experience</p>
+          <h2 id="exp-title" className="chapter__title">
+            <Words text="Three companies, one habit: ship what the field needs." />
+          </h2>
+        </header>
 
-            <div className="timeline__content">
-              <span className="timeline__period">{job.period}</span>
-              <h3 className="timeline__role">{job.role}</h3>
-              <p className="timeline__company">
-                {job.company} <span aria-hidden="true">·</span> {job.location}
-              </p>
-              <ul>
-                {job.points.map((point, i) => (
-                  <li key={i}>{point}</li>
+        <ol className="exp">
+          {experience.map((job) => (
+            <li className="exp__item" key={job.company} data-reveal>
+              <p className="exp__period mono">{job.period}</p>
+              <div className="exp__who">
+                <h3 className="exp__role">{job.role}</h3>
+                <p className="exp__company">
+                  {job.company}
+                  <span className="exp__loc"> · {job.location}</span>
+                </p>
+              </div>
+              <ul className="exp__points">
+                {job.points.map((pt) => (
+                  <li key={pt}>{pt}</li>
                 ))}
               </ul>
-            </div>
-          </article>
-        ))}
+            </li>
+          ))}
+        </ol>
       </div>
-    </Section>
+    </section>
   );
 }

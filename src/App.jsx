@@ -1,37 +1,29 @@
-import { useRef } from "react";
-import Navbar from "./components/Navbar";
+import Header from "./components/Header";
 import Hero from "./components/Hero";
-import About from "./components/About";
+import Work from "./components/Work";
 import Experience from "./components/Experience";
-import Education from "./components/Education";
-import Skills from "./components/Skills";
-import Portfolio from "./components/Portfolio";
+import About from "./components/About";
+import Capabilities from "./components/Capabilities";
 import SideProjects from "./components/SideProjects";
-import Footer from "./components/Footer";
-import RopeTrail from "./components/RopeTrail";
-import useScrollReveal from "./hooks/useScrollReveal";
-import "./App.css";
+import Contact from "./components/Contact";
+import useReveal from "./hooks/useReveal";
 
-function App() {
-  const pageRef = useRef(null);
-  useScrollReveal();
+export default function App() {
+  useReveal();
 
   return (
-    <div className="page" ref={pageRef}>
-      <Navbar />
+    <>
+      <a href="#work" className="skip-link">Skip to content</a>
+      <Header />
       <main>
         <Hero />
-        <About />
+        <Work />
         <Experience />
-        <Education />
-        <Skills />
-        <Portfolio />
+        <About />
+        <Capabilities />
         <SideProjects />
       </main>
-      <Footer />
-      <RopeTrail containerRef={pageRef} />
-    </div>
+      <Contact />
+    </>
   );
 }
-
-export default App;
