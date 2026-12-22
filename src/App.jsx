@@ -1,5 +1,6 @@
 import Header from "./components/Header";
 import Hero from "./components/Hero";
+import AISystems from "./components/AISystems";
 import Work from "./components/Work";
 import Experience from "./components/Experience";
 import About from "./components/About";
@@ -13,10 +14,11 @@ export default function App() {
 
   return (
     <>
-      <a href="#work" className="skip-link">Skip to content</a>
+      <a href="#ai" className="skip-link">Skip to content</a>
       <Header />
       <main>
         <Hero />
+        <AISystems />
         <Work />
         <Experience />
         <About />

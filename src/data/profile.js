@@ -1,6 +1,6 @@
 export const profile = {
   name: "Hengki Agung Prayoga",
-  title: "Software Engineer — Fullstack, Backend & Mobile Developer",
+  title: "Software Engineer — AI-Driven Apps, Backend & Mobile",
   location: "Balikpapan, Indonesia",
   phone: "+62 851-5709-7707",
   email: "hengkiagng@gmail.com",
@@ -14,6 +14,7 @@ export const profile = {
 
 export const roles = [
   "Software Engineer",
+  "AI-Driven Apps",
   "Fullstack Developer",
   "Backend Developer",
   "Mobile App Developer",
@@ -76,6 +77,10 @@ export const education = [
 ];
 
 export const skills = [
+  "AI-Driven Apps",
+  "LLM Integration",
+  "AI Agents",
+  "Chatbots",
   "Flutter Framework",
   "Kotlin",
   "Laravel",
@@ -171,13 +176,6 @@ export const sideProjects = [
       "Multi-store point-of-sale and inventory system — barcode-based product entry on a Next.js/TypeScript frontend, backed by a Go REST API with Firebase auth.",
   },
   {
-    name: "AI Chat API",
-    url: "",
-    stack: "Go, Fiber, GORM, MySQL",
-    description:
-      "REST API that proxies chat requests to a self-hosted Ollama LLM, streaming replies over SSE and persisting conversation history behind a clean handler → service → repository architecture.",
-  },
-  {
     name: "Video Conference App",
     url: "",
     stack: "Next.js, NestJS, LiveKit",
@@ -202,5 +200,57 @@ export const sideProjects = [
     url: "https://github.com/HengkiAgung/yodi",
     stack: "Flutter / Dart",
     description: "Fashion marketplace concept app, \"Your Design\" (1★).",
+  },
+];
+
+// AI systems, written as the operational-enterprise-ai skill asks: what the
+// system does, where it stops, and who stays in control. No invented metrics.
+export const aiSystems = [
+  {
+    name: "Role-aware ERP assistant",
+    context: "Inside the ERP",
+    summary: "Staff ask about their work in plain language and get answers from ERP data.",
+    does: "Answers questions in everyday language using the data already held in the company ERP, so people get what they need without digging through modules and reports.",
+    boundary:
+      "Every question is scoped by the user's job title. An HC manager can only ask about human capital, never finance or operations.",
+    control: "What the assistant can answer follows the roles the ERP already uses, so access is managed in one place.",
+    stack: "Laravel, PostgreSQL, LLM",
+  },
+  {
+    name: "WhatsApp customer-service bot",
+    context: "Simpul Agen Nusantara",
+    summary: "Replies to customer chats around the clock from each business's own data.",
+    does: "Answers customers on WhatsApp at any hour using the business's own products, prices and opening hours, and keeps the conversation going until it needs a person.",
+    boundary: "Runs on Meta's official WhatsApp Business Platform, with a separate server for each business.",
+    control: "Hands the chat to the business's own admin when a human should take over, for example when a customer is ready to pay.",
+    stack: "WhatsApp Business Platform, LLM",
+    url: "https://simpul.hengkiagung.my.id/",
+  },
+  {
+    name: "Instagram content assistant",
+    context: "Social media",
+    summary: "Queues, schedules and publishes posts and Reels for client accounts.",
+    does: "Keeps a client's Instagram posting on schedule: photos and Reels wait in a queue and go out on time.",
+    boundary: "Uses the official Instagram Graph API and works only with Professional accounts linked to a Facebook Page.",
+    control: "Publishing runs as a dry run by default. Nothing goes live until it is switched on deliberately.",
+    stack: "Node.js, MySQL, Instagram Graph API",
+  },
+  {
+    name: "Multi-agent coding pipeline",
+    context: "Developer tooling",
+    summary: "A Kanban card becomes work for a team of AI agents.",
+    does: "Moving a task into Backlog starts a lead agent that plans the work and hands it, one step at a time, to specialist agents: analyst, planner, developer, tester and reporter.",
+    boundary: "Each task runs in its own session and its own git worktree. The main branch is never touched, and duplicate or unsigned webhooks are rejected.",
+    control: "The lead agent can stop and ask for approval. Any task can be paused, cancelled or retried, and only the lead agent can mark it done.",
+    stack: "Python, SQLite, Plane API, multiple LLMs",
+  },
+  {
+    name: "Self-hosted AI chat API",
+    context: "Side project",
+    summary: "Streams replies from a local model to the browser as they are written.",
+    does: "A REST API that sends chat requests to a self-hosted Ollama model and streams the reply back over server-sent events.",
+    boundary: "The model runs on the server itself, so conversations never go to a third-party AI provider.",
+    control: "Conversation history is stored behind a handler, service and repository layer, so every exchange can be reviewed.",
+    stack: "Go, Fiber, GORM, MySQL, Ollama",
   },
 ];

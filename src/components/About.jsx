@@ -7,7 +7,7 @@ export default function About() {
     <section id="about" className="chapter chapter--light about" aria-labelledby="about-title">
       <div className="grid">
         <header className="chapter__head">
-          <p className="label mono" data-reveal>03 — About</p>
+          <p className="label mono" data-reveal>04 — About</p>
           <h2 id="about-title" className="chapter__title">
             <Words text="Informatics graduate. Builder by trade." />
           </h2>

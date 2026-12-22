@@ -1,5 +1,6 @@
-// Go snippets typed out in the hero editor. Each one echoes a kind of work
-// from the portfolio: offline sync, SSE streaming, tank gauges, ERP reports.
+// Go snippets typed out in the hero cards. Each one echoes real work:
+// offline ERP sync, LLM streaming, a WhatsApp bot handoff, a role-scoped
+// ERP assistant.
 // Indent with tabs; lines stay within ~50 columns so the panel fits a phone.
 
 export const goSamples = [
@@ -65,65 +66,64 @@ func (h *Handler) Stream(
     output: ["data: Halo!", "data:  Ada yang", "data:  bisa saya", "data:  bantu?"],
   },
   {
-    file: "gauge.go",
-    path: "tank",
-    code: `package tank
+    file: "handoff.go",
+    path: "bot",
+    code: `package bot
 
-import "time"
+import "context"
 
-// Reading is one sample from the gauge probe.
-type Reading struct {
-	Level float64 // cm
-	At    time.Time
-}
-
-// Smooth averages the last n readings so one
-// noisy probe doesn't trip the low-level alarm.
-func Smooth(rs []Reading, n int) float64 {
-	n = min(n, len(rs))
-	if n == 0 {
-		return 0
+// Reply answers a customer from the shop's own
+// data and hands the chat to a human when needed.
+func (b *Bot) Reply(
+	ctx context.Context, m Message,
+) error {
+	intent, err := b.llm.Classify(ctx, m.Text)
+	if err != nil || intent == ReadyToPay {
+		return b.admin.Handoff(ctx, m)
 	}
-	var sum float64
-	for _, r := range rs[len(rs)-n:] {
-		sum += r.Level
+	facts := b.catalog.Search(ctx, m.Text, 5)
+	answer, err := b.llm.Answer(ctx, m.Text, facts)
+	if err != nil {
+		return b.admin.Handoff(ctx, m)
 	}
-	return sum / float64(n)
+	return b.wa.Send(ctx, m.From, answer)
 }`,
-    cmd: "go run ./cmd/atg",
+    cmd: "go test ./bot -run Handoff -v",
     output: [
-      "T-01  level 412.6 cm   ok",
-      "T-02  level 388.1 cm   ok",
-      "T-03  level  92.4 cm   LOW",
+      "=== RUN   TestHandoffWhenReadyToPay",
+      "--- PASS: TestHandoffWhenReadyToPay (0.01s)",
+      "PASS",
+      "ok  \tbot\t0.233s",
     ],
   },
   {
-    file: "collect.go",
-    path: "report",
-    code: `package report
+    file: "scope.go",
+    path: "assistant",
+    code: `package assistant
 
-import (
-	"context"
+import "context"
 
-	"golang.org/x/sync/errgroup"
-)
-
-// Collect queries every ERP module at once
-// and keeps their rows in the same order.
-func Collect(ctx context.Context, ms []Module) (
-	[][]Row, error,
-) {
-	g, ctx := errgroup.WithContext(ctx)
-	out := make([][]Row, len(ms))
-	for i, m := range ms {
-		g.Go(func() (err error) {
-			out[i], err = m.Rows(ctx)
-			return err
-		})
+// Ask answers in plain language, but only from
+// the data the user's job title is allowed to see.
+func (a *Assistant) Ask(
+	ctx context.Context, u User, q string,
+) (string, error) {
+	tools := a.registry.For(u.Role) // HC sees HC only
+	if len(tools) == 0 {
+		return "", ErrOutOfScope
 	}
-	return out, g.Wait()
+	return a.llm.Run(ctx, Prompt{
+		System:   a.policy(u.Role),
+		Question: q,
+		Tools:    tools,
+	})
 }`,
-    cmd: "go test -race ./report",
-    output: ["ok  \treport\t1.204s"],
+    cmd: "go test ./assistant -run Scope -v",
+    output: [
+      "=== RUN   TestHCManagerCannotAskFinance",
+      "--- PASS: TestHCManagerCannotAskFinance (0.02s)",
+      "PASS",
+      "ok  \tassistant\t0.318s",
+    ],
   },
 ];

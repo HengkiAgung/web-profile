@@ -11,7 +11,7 @@ export default function Contact() {
   return (
     <footer id="contact" className="chapter chapter--light contact" aria-labelledby="contact-title">
       <div className="grid">
-        <p className="label mono contact__label" data-reveal>06 — Contact</p>
+        <p className="label mono contact__label" data-reveal>07 — Contact</p>
 
         <h2 id="contact-title" className="contact__title">
           <Words text="Have a system" />
@@ -20,7 +20,7 @@ export default function Contact() {
 
         <div className="contact__cta" data-reveal>
           <p>
-            Open to backend, mobile and full-stack roles — remote, or on site in{" "}
+            Open to AI, backend, mobile and full-stack work — roles or projects, remote or on site in{" "}
             {profile.location}.
           </p>
           <a href={`mailto:${profile.email}`} className="contact__email">

@@ -7,7 +7,7 @@ export default function Hero() {
     <section id="top" className="hero chapter chapter--dark" aria-labelledby="hero-title">
       <div className="grid hero__grid">
         <p className="label hero__index mono" data-reveal>
-          (Portfolio — 2026)
+          (AI · Backend · Mobile)
         </p>
 
         <h1 id="hero-title" className="hero__title">
@@ -21,12 +21,12 @@ export default function Hero() {
 
         <div className="hero__intro" data-reveal>
           <p className="hero__lede">
-            Software engineer building ERP systems, backends and mobile apps for mining
-            operations in East Kalimantan.
+            Software engineer building AI-driven apps — chatbots, AI analysis inside ERP,
+            assistants for social media — and the backends and mobile apps they run on.
           </p>
           <div className="hero__actions">
-            <a href="#work" className="btn btn--light">
-              See selected work
+            <a href="#ai" className="btn btn--light">
+              See AI systems
             </a>
             <a href={`mailto:${profile.email}`} className="btn btn--ghost">
               Email me

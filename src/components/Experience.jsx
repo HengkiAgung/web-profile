@@ -6,7 +6,7 @@ export default function Experience() {
     <section id="experience" className="chapter chapter--light" aria-labelledby="exp-title">
       <div className="grid">
         <header className="chapter__head">
-          <p className="label mono" data-reveal>02 — Experience</p>
+          <p className="label mono" data-reveal>03 — Experience</p>
           <h2 id="exp-title" className="chapter__title">
             <Words text="Three companies, one habit: ship what the field needs." />
           </h2>

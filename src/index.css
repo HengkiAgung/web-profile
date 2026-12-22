@@ -855,6 +855,40 @@ html.js [data-reveal][data-shown]:not(.words) {
   margin-bottom: 40px;
 }
 
+/* ---------- AI systems (operational-enterprise-ai solution rows) ---------- */
+
+.ai__list .work__row,
+.ai__list .work__panel-inner {
+  grid-template-columns: 64px minmax(0, 1.15fr) minmax(0, 1fr) 190px 24px;
+}
+.ai__name {
+  font-size: clamp(24px, 2.7vw, 42px);
+}
+.ai__context {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ai__spec {
+  grid-column: 3 / -1;
+  display: grid;
+  gap: 22px;
+  padding-bottom: 8px;
+}
+.ai__spec dd {
+  margin-top: 6px;
+  max-width: 62ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--fg) 82%, transparent);
+}
+.ai__list .work__panel-inner .link-arrow {
+  margin-top: 28px;
+}
+.ai__list .work__facts {
+  padding-bottom: 32px;
+}
+
 /* ---------- Experience ---------- */
 
 .exp {
@@ -1274,8 +1308,15 @@ a.side__card:hover .side__arrow {
     padding-bottom: 24px;
   }
   .work__points,
+  .ai__spec,
   .work__panel-inner .link-arrow {
     grid-column: 2;
+  }
+  .ai__list .work__row {
+    grid-template-columns: 32px minmax(0, 1fr) 20px;
+  }
+  .ai__list .work__panel-inner {
+    grid-template-columns: 32px minmax(0, 1fr);
   }
 
   .exp__who,

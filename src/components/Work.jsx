@@ -17,7 +17,7 @@ export default function Work() {
     <section id="work" className="chapter chapter--dark work" aria-labelledby="work-title">
       <div className="grid">
         <header className="chapter__head">
-          <p className="label mono" data-reveal>01 — Selected work</p>
+          <p className="label mono" data-reveal>02 — Selected work</p>
           <h2 id="work-title" className="chapter__title">
             <Words text="Systems that run real operations." />
           </h2>
