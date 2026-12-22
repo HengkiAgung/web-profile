@@ -11,7 +11,7 @@ export default function Contact() {
   return (
     <footer id="contact" className="chapter chapter--light contact" aria-labelledby="contact-title">
       <div className="grid">
-        <p className="label mono contact__label" data-reveal>07 — Contact</p>
+        <p className="label mono contact__label" data-reveal>06 — Contact</p>
 
         <h2 id="contact-title" className="contact__title">
           <Words text="Have a system" />

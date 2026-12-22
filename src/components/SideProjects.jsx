@@ -5,7 +5,7 @@ export default function SideProjects() {
     <section className="chapter chapter--dark side" aria-labelledby="side-title">
       <div className="grid">
         <header className="chapter__head chapter__head--compact">
-          <p className="label mono" data-reveal>06 — Side projects</p>
+          <p className="label mono" data-reveal>05 — Side projects</p>
           <h2 id="side-title" className="chapter__title chapter__title--sm" data-reveal>
             Things I build after hours.
           </h2>

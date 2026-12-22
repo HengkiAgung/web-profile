@@ -1005,39 +1005,6 @@ html.js [data-reveal][data-shown]:not(.words) {
   color: var(--muted);
 }
 
-/* ---------- Capabilities (oversized service handoff) ---------- */
-
-.caps .chapter__head {
-  margin-bottom: 32px;
-}
-.caps__list {
-  border-top: 1px solid var(--line);
-}
-.caps__item {
-  display: flex;
-  align-items: baseline;
-  gap: clamp(16px, 3vw, 48px);
-  padding-block: clamp(10px, 1.4vw, 20px);
-  border-bottom: 1px solid var(--line);
-}
-.caps__num {
-  flex: none;
-  width: 2.4em;
-  font-size: 12px;
-  color: var(--muted);
-}
-.caps__name {
-  font-size: clamp(38px, 7.6vw, 128px);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.055em;
-  color: var(--muted);
-  transition: color 220ms var(--ease-ui);
-}
-.caps__item:hover .caps__name {
-  color: var(--fg);
-}
-
 /* ---------- Side projects (framed grid) ---------- */
 
 .side__grid {

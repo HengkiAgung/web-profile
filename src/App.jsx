@@ -4,7 +4,6 @@ import AISystems from "./components/AISystems";
 import Work from "./components/Work";
 import Experience from "./components/Experience";
 import About from "./components/About";
-import Capabilities from "./components/Capabilities";
 import SideProjects from "./components/SideProjects";
 import Contact from "./components/Contact";
 import useReveal from "./hooks/useReveal";
@@ -22,7 +21,6 @@ export default function App() {
         <Work />
         <Experience />
         <About />
-        <Capabilities />
         <SideProjects />
       </main>
       <Contact />
