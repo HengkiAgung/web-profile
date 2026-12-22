@@ -25,8 +25,42 @@ function useLocalTime() {
   return time;
 }
 
+/** Tone of the chapter under the bar, and whether the page has scrolled. */
+function useHeaderTone(probe = 32) {
+  const [state, setState] = useState({ tone: "dark", scrolled: false });
+  useEffect(() => {
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      let tone = "dark";
+      for (const el of document.querySelectorAll(".chapter")) {
+        const r = el.getBoundingClientRect();
+        if (r.top <= probe && r.bottom > probe) {
+          tone = el.classList.contains("chapter--light") ? "light" : "dark";
+          break;
+        }
+      }
+      const scrolled = window.scrollY > 8;
+      setState((s) => (s.tone === tone && s.scrolled === scrolled ? s : { tone, scrolled }));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [probe]);
+  return state;
+}
+
 export default function Header() {
   const active = useScrollSpy(ids);
+  const { tone, scrolled } = useHeaderTone();
   const time = useLocalTime();
   const [open, setOpen] = useState(false);
 
@@ -38,7 +72,11 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className={`header ${open ? "is-open" : ""}`}>
+    <header
+      className={`header ${open ? "is-open" : ""}`}
+      data-tone={tone}
+      data-scrolled={scrolled ? "" : undefined}
+    >
       <div className="header__inner">
         <a href="#top" className="header__brand" onClick={() => setOpen(false)}>
           Hengki Agung<span className="header__brand-dim"> Prayoga</span>
